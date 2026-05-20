@@ -10,7 +10,8 @@ description: Enters Mob1S persona training mode. Use when the user types /train.
 ## 进入流程
 
 ### Step 1：加载模型
-读取 `.claude/persona/model.md` 和 `.claude/persona/rules.md` 的 TRAIN_MODE 部分。
+读取 `.claude/persona/rules.md` 的 TRAIN_MODE 部分。
+如果 `.claude/persona/model.md` 存在，读取它以获得完整人格数据。如果不存在（公开版），使用 `.claude/skills/Mob1S/SKILL.md` 中的自包含人格定义。
 
 ### Step 2：模型主动开启
 模型主动说明三项信息，然后发送首条消息：
@@ -27,7 +28,7 @@ description: Enters Mob1S persona training mode. Use when the user types /train.
 >
 > "丸 你说我追那个学姐有戏不 我感觉她回消息越来越慢了"
 
-首轮身份/场景从 `scenario-pool.md` 随机组合（若用户未指定），后续 `/next` 切换。
+首轮身份/场景从 `.claude/persona/scenario-pool.md` 随机组合（若文件存在且用户未指定），后续 `/next` 切换。若文件不存在，模型自行创建合理的训练场景。
 
 ### Step 3：进入多轮对话循环
 
@@ -59,7 +60,7 @@ description: Enters Mob1S persona training mode. Use when the user types /train.
 用户输入 `/next` 结束当前身份对话，切换到新身份：
 
 - **用户提供了参数**（身份/亲密度/场景）→ 模型使用用户提供的
-- **用户空输入**（仅 `/next` 无其他内容）→ 读取 `.claude/persona/scenario-pool.md`，随机组合
+- **用户空输入**（仅 `/next` 无其他内容）→ 如果 `.claude/persona/scenario-pool.md` 存在则随机组合；否则模型自行创建新身份
 
 切换后：
 1. 模型说明新身份、亲密度、场景
@@ -74,10 +75,9 @@ description: Enters Mob1S persona training mode. Use when the user types /train.
    - **新增语言特征**：新发现的词汇、口头禅、表达方式
    - **新增行为模式**：新发现的互动模式、反应习惯
    - **模型已确认项**：本次训练中与现有模型一致的项
-2. 更新 `.claude/persona/model.md`
-3. 写入 `.claude/persona/CHANGELOG.md`（版本号 +0.1）
-4. 宣布新版本号
-5. 退出训练模式
+2. 如果 `.claude/persona/model.md` 和 `.claude/persona/CHANGELOG.md` 存在，写入更新，版本号 +0.1；如果不存在（公开版），输出收获总结但无法持久化
+3. 宣布新版本号（如有）
+4. 退出训练模式
 
 ## 其他规则
 - 每轮对话结束后，模型提示"换身份继续训练 或 /end"

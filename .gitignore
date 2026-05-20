@@ -1,0 +1,7 @@
+# Private persona files — keep locally, never commit
+.claude/persona/model.md
+.claude/persona/person-profiles.md
+.claude/persona/linguistic-fingerprint.md
+.claude/persona/base-identity.md
+.claude/persona/scenario-pool.md
+.claude/persona/CHANGELOG.md

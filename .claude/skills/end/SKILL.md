@@ -35,8 +35,6 @@ description: Finalizes an active Mob1S /train session. ONLY use when the user ty
 - ... ✓
 ```
 
-2. **更新 model.md**：将新发现的特征和模式写入 `.claude/persona/model.md`
-3. **写入 CHANGELOG**：在 `.claude/persona/CHANGELOG.md` 添加新条目
-4. **版本号 +0.1**
-5. **宣布**：输出新版本号
-6. **退出训练模式**
+2. **保存收获**：如果 `.claude/persona/model.md` 和 `.claude/persona/CHANGELOG.md` 存在，写入更新，版本号 +0.1；如果不存在（公开版），输出收获总结但无法持久化
+3. **宣布**：输出新版本号（如有）
+4. **退出训练模式**

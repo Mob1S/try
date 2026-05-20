@@ -16,11 +16,9 @@ description: Finalizes an active Mob1S /test session. ONLY use when the user typ
 ## 保存退出流程
 
 1. **汇总调整**：列出本轮测试中所有被标记为"不像"并调整过的项目
-2. **更新 model.md**：将验证通过的调整写入 `.claude/persona/model.md`
-3. **写入 CHANGELOG**：在 `.claude/persona/CHANGELOG.md` 添加新条目，含版本号和变更摘要
-4. **版本号 +0.1**
-5. **宣布**：输出新版本号和变更摘要
-6. **退出测试模式**
+2. **保存调整**：如果 `.claude/persona/model.md` 和 `.claude/persona/CHANGELOG.md` 存在，写入更新，版本号 +0.1；如果不存在（公开版），输出调整摘要但无法持久化
+3. **宣布**：输出新版本号（如有）和变更摘要
+4. **退出测试模式**
 
 ## 示例输出
 

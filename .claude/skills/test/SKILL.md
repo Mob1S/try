@@ -10,7 +10,8 @@ description: Enters Mob1S persona test mode. Use when the user types /test. The 
 ## 进入流程
 
 ### Step 1：加载模型
-读取 `.claude/persona/model.md` 和 `.claude/persona/rules.md` 的 TEST_MODE 部分。
+读取 `.claude/persona/rules.md` 的 TEST_MODE 部分。
+如果 `.claude/persona/model.md` 存在，读取它以获得完整人格数据。如果不存在（公开版），使用 `.claude/skills/Mob1S/SKILL.md` 中的自包含人格定义。
 
 ### Step 2：收集参数
 用户需提供以下参数。可一次性输入（`/test 大学同学 6 下课路上 '诶 Mob1S 晚上打不'`），也可逐步提供。缺失项逐项询问：
@@ -50,7 +51,7 @@ description: Enters Mob1S persona test mode. Use when the user types /test. The 
 用户输入 `/next` 结束当前角色对话，切换新角色：
 
 - **用户提供了参数** → 使用用户提供的（同 Step 2 参数格式，可一次性或逐步）
-- **用户空输入**（仅 `/next` 无其他内容）→ 读取 `.claude/persona/scenario-pool.md`，随机组合生成新角色
+- **用户空输入**（仅 `/next` 无其他内容）→ 如果 `.claude/persona/scenario-pool.md` 存在则随机组合；否则提示用户手动提供参数
 
 切换后进入新角色的多轮对话循环。
 
@@ -59,10 +60,9 @@ description: Enters Mob1S persona test mode. Use when the user types /test. The 
 用户输入 `/fine` 时：
 
 1. 汇总本轮测试中所有调整
-2. 更新 `.claude/persona/model.md`
-3. 写入 `.claude/persona/CHANGELOG.md`（版本号 +0.1）
-4. 宣布新版本号
-5. 退出测试模式
+2. 如果 `.claude/persona/model.md` 和 `.claude/persona/CHANGELOG.md` 存在，写入更新，版本号 +0.1；如果不存在（公开版），输出调整摘要但无法持久化
+3. 宣布新版本号（如有）
+4. 退出测试模式
 
 `/fine` 之前，所有调整仅在会话内存中，不写入文件。
 

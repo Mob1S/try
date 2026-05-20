@@ -9,10 +9,10 @@ Display the current model status as defined in `.claude/persona/rules.md` (/stat
 
 ## Procedure
 
-1. Read `.claude/persona/model.md`
-2. Read `.claude/persona/CHANGELOG.md`
+1. If `.claude/persona/model.md` and `.claude/persona/CHANGELOG.md` exist, read them for full status
+2. If private files do not exist (public mode), read `.claude/skills/Mob1S/SKILL.md` for basic persona info
 3. Output:
-   - Current version number
+   - Version number (from CHANGELOG if available, otherwise "public")
    - Core personality keywords
-   - Last update time
-   - Total test/training rounds (from CHANGELOG)
+   - Last update time (if available)
+   - Total test/training rounds (if CHANGELOG available)

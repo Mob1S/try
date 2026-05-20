@@ -33,7 +33,7 @@ description: Switches to the next test/train character during Mob1S /test or /tr
 ### 用户空输入
 用户仅输入 `/next` 无其他内容时：
 
-1. 读取 `.claude/persona/scenario-pool.md`
+1. 如果 `.claude/persona/scenario-pool.md` 存在，读取它；如果不存在（公开版），则提示用户手动提供参数
 2. **随机抽取角色**：从角色表随机选一个
 3. **随机亲密度**：在该角色的亲密度范围内随机取整数
 4. **随机抽取场景**：从场景表随机选一个
